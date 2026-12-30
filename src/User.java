@@ -11,6 +11,7 @@ public class User {
     private final String username;
     private final LocalDate createdAt;
     private boolean isActive = true;
+    private UserRole role = UserRole.MEMBER;
 
     public User(String firstName, String lastName, String email) {
         this.userId = UUID.randomUUID();
@@ -31,6 +32,14 @@ public class User {
 
     public String getEmail() {
         return email;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
     }
 
     public void setFirstName(String firstName) {
@@ -68,6 +77,10 @@ public class User {
         return isActive;
     }
 
+    public boolean isAdmin() {
+        return getRole() == UserRole.ADMIN;
+    }
+
     public void activate() {
         this.isActive = true;
     }
@@ -87,6 +100,7 @@ public class User {
     @Override
     public String toString() {
         return "User ID: " + getUserId() + "\n"
+                + "Role: " + getRole() + "\n"
                 + "Username: " + getUsername() + "\n"
                 + "First name: " + getFirstName() + "\n"
                 + "Last name: " + getLastName() + "\n"

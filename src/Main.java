@@ -14,5 +14,11 @@ void main() {
     mujo.setLastName("Petrovic");
     mujo.setEmail("mp@example.com");
 
+    mujo.setRole(UserRole.ADMIN);
+    IO.println(mujo.isAdmin());
+    IO.println(mujo);
+
+    mujo.setRole(UserRole.VIEWER);
+    IO.println(mujo.isAdmin());
     IO.println(mujo);
 }
