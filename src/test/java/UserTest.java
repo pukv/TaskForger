@@ -79,4 +79,27 @@ public class UserTest {
                 user.getRole()
         );
     }
+
+    @Test
+    void shouldReturnTrueWhenUserIsAdmin() {
+        User user = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        user.setRole(UserRole.ADMIN);
+        assertTrue(user.isAdmin());
+    }
+
+    @Test
+    void shouldReturnFalseWhenUserIsNotAdmin() {
+        User user = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        assertFalse(user.isAdmin());
+    }
 }
