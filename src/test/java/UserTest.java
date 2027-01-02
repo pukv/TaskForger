@@ -113,4 +113,24 @@ public class UserTest {
 
         assertNotNull(user.getUserId());
     }
+
+    @Test
+    void shouldGenerateUniqueUserIds() {
+        User user1 = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        User user2 = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        assertNotEquals(
+                user1.getUserId(),
+                user2.getUserId()
+        );
+    }
 }
