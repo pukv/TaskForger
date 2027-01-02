@@ -58,4 +58,25 @@ public class UserTest {
 
         assertTrue(user.isActive());
     }
+
+    @Test
+    void shouldChangeUserRole() {
+        User user = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        user.setRole(UserRole.ADMIN);
+        assertNotSame(
+                UserRole.MEMBER,
+                user.getRole()
+        );
+
+        user.setRole(UserRole.VIEWER);
+        assertNotSame(
+                UserRole.MEMBER,
+                user.getRole()
+        );
+    }
 }
