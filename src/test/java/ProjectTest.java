@@ -36,6 +36,13 @@ class ProjectTest {
     }
 
     @Test
+    void shouldGenerateUniqueProjectIds() {
+        Project anotherProject = new Project("TST", "Another Test", "Another test description", owner);
+
+        assertNotEquals(project.getProjectId(), anotherProject.getProjectId());
+    }
+
+    @Test
     void shouldAssignProjectOwner() {
         assertSame(owner, project.getOwner());
     }
