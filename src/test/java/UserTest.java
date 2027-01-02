@@ -45,5 +45,17 @@ public class UserTest {
         assertFalse(user.isActive());
     }
 
+    @Test
+    void shouldReactivateUser() {
+        User user = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
 
+        user.deactivate();
+        user.activate();
+
+        assertTrue(user.isActive());
+    }
 }
