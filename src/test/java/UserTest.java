@@ -102,4 +102,15 @@ public class UserTest {
 
         assertFalse(user.isAdmin());
     }
+
+    @Test
+    void shouldGenerateUserId() {
+        User user = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        assertNotNull(user.getUserId());
+    }
 }
