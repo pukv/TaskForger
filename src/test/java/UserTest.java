@@ -68,14 +68,14 @@ public class UserTest {
         );
 
         user.setRole(UserRole.ADMIN);
-        assertNotSame(
-                UserRole.MEMBER,
+        assertSame(
+                UserRole.ADMIN,
                 user.getRole()
         );
 
         user.setRole(UserRole.VIEWER);
-        assertNotSame(
-                UserRole.MEMBER,
+        assertSame(
+                UserRole.VIEWER,
                 user.getRole()
         );
     }
