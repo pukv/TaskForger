@@ -1,7 +1,6 @@
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class UserTest {
 
@@ -14,6 +13,20 @@ public class UserTest {
         );
 
         assertTrue(user.isActive());
+    }
+
+    @Test
+    void shouldHaveMemberRoleByDefault() {
+        User user = new User(
+                "Marko",
+                "Petrovic",
+                "mp@example.com"
+        );
+
+        assertSame(
+                UserRole.MEMBER,
+                user.getRole()
+        );
     }
 
     @Test
@@ -31,4 +44,6 @@ public class UserTest {
         // Assert
         assertFalse(user.isActive());
     }
+
+
 }
